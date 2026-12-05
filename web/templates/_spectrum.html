@@ -1,0 +1,7 @@
+{# 11 lines, positions and colours following the description of the original figure #}
+{% set lines = [(4, "#7b2cbf"), (6, "#6a3ad6"), (15, "#3a56e0"), (25, "#1e88e5"), (27, "#0097a7"), (38, "#2e9e4f"),
+                (51, "#9cc13a"), (52.6, "#d4c62b"), (63, "#f0a020"), (65.2, "#ef7a1a"), (77, "#d93025")] %}
+<figure class="spectrum" aria-label="Emission spectrum with 11 lines, numbered 1 to 11 from left to right">
+  <div class="spectrum-band">{% for x, c in lines %}<span style="left:{{ x }}%;background:{{ c }}"></span>{% endfor %}</div>
+  <div class="spectrum-labels">{% for x, c in lines %}<span style="left:{{ x }}%">{{ loop.index }}</span>{% endfor %}</div>
+</figure>

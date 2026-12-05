@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% set tutoring = state.step == "TUTOR" %}
+{% block main_class %}{{ "wide" if tutoring else "narrow" }}{% endblock %}
+{% block head %}
+{% if tutoring %}
+<link rel="stylesheet" href="/static/vendor/katex/katex.min.css">
+<script defer src="/static/vendor/katex/katex.min.js"></script>
+<script defer src="/static/vendor/marked.min.js"></script>
+<script defer src="/static/chat.js"></script>
+{% endif %}
+{% endblock %}
+{% block bar_right %}<span class="who">{{ state.participant }}</span>{% endblock %}
+{% block content %}
+<div class="{{ 'two-col' if tutoring else '' }}">
+<section class="card">
+  {% with eyebrow="Question 2 of 2", title="Target question" %}{% include "_question_head.html" %}{% endwith %}
+  <p class="prompt">The diagram below shows the spectrum of a particular gas. What is the minimum number of energy
+     levels in each atom of the gas that could produce this spectrum?</p>
+  {% include "_spectrum.html" %}
+  {% set prev = state.tq1 or {} %}
+  <form method="post" action="{{ '/tq1/resubmit' if tutoring else '/tq1' }}">
+    <fieldset class="options">
+      <legend>Your answer</legend>
+      {% for o in options %}
+      <label class="opt"><input type="radio" name="option" value="{{ o }}" {% if prev.selected_answer == o %}checked{% endif %}
+        {% if not tutoring %}required{% endif %}> {{ o }}</label>
+      {% endfor %}
+    </fieldset>
+    <label for="reasoning">Explain your reasoning (if Other, write your number here too):</label>
+    <textarea id="reasoning" name="reasoning" rows="5">{{ prev.response or "" }}</textarea>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    {% if tutoring %}
+      <p class="muted">When you have worked with the tutor, look at your answer again. Change it if you want to,
+         then resubmit, or resubmit it unchanged to confirm it.</p>
+      <button type="submit" class="btn primary">Resubmit</button>
+    {% else %}
+      <button type="submit" class="btn primary">Submit</button>
+    {% endif %}
+  </form>
+</section>
+{% if tutoring %}
+<section class="card chat" id="chat" data-status="{{ state.fc.status }}">
+  <h2>Tutor</h2>
+  <div class="messages" id="messages" aria-live="polite">
+    {% for m in state.fc.dialogue %}<div class="msg {{ m.role }}" data-md>{{ m.text }}</div>{% endfor %}
+  </div>
+  <form id="chat-form" class="chat-input">
+    <textarea id="chat-text" rows="2" placeholder="Type your answer, e.g. 6.62e-34*3e8/410.2e-9"></textarea>
+    <button type="submit" class="btn primary">Send</button>
+  </form>
+  <p class="muted" id="chat-note"></p>
+</section>
+{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h1>Welcome to the Technology integrated instructional model</h1>
+  <form method="post" action="/login" class="row">
+    <label for="code">Enter your code to log in</label>
+    <input id="code" name="code" autocomplete="off" required autofocus>
+    <button type="submit" class="btn primary">Log in</button>
+  </form>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <p class="muted">Use the participant code you were given. If you log in again with the same code, you continue
+     where you left off.</p>
+</section>
+{% endblock %}

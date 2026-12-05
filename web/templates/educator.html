@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}THINK² educator{% endblock %}
+{% block main_class %}wide{% endblock %}
+{% block bar_right %}<a class="who" href="/educator/export.csv">Download CSV</a>
+  <a class="who" href="/educator/logout">Log out</a>{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Class overview</h1>
+  <div class="stats">
+    <div class="stat"><span class="num">{{ summary.sessions }}</span><span>students started</span></div>
+    <div class="stat"><span class="num">{{ summary.finished }}</span><span>finished</span></div>
+    <div class="stat"><span class="num">{{ summary.avg_tutor_turns if summary.avg_tutor_turns is not none else "–" }}</span><span>tutor turns on average</span></div>
+    <div class="stat"><span class="num">{{ summary.revised_answer_changed }} / {{ summary.revised }}</span><span>changed their answer after tutoring</span></div>
+    <div class="stat"><span class="num">{{ summary.revised_correct }} / {{ summary.revised }}</span><span>correct after tutoring</span></div>
+    <div class="stat"><span class="num">{{ summary.da_ma_disagreements }}</span><span>diagnostic / misconception disagreements</span></div>
+  </div>
+  <div class="tiles">
+    {% with heading="Detected misconceptions (TQ1)", counts=summary.misconceptions %}{% include "_counts.html" %}{% endwith %}
+    {% with heading="Screening question", counts=summary.sq_verdict %}{% include "_counts.html" %}{% endwith %}
+    {% with heading="Target question, first answer", counts=summary.tq1_verdict %}{% include "_counts.html" %}{% endwith %}
+    {% with heading="Tutor category", counts=summary.fc_category %}{% include "_counts.html" %}{% endwith %}
+    {% with heading="Outcome", counts=summary.outcome %}{% include "_counts.html" %}{% endwith %}
+  </div>
+  <details class="legend"><summary>Misconception codes</summary>
+    <p>C1 each line = one energy level · C2 photon energy = energy of one level · C3 counting colours, not lines ·
+       C4 transitions always to the ground level · C5 incorrect emission model · C6 confusing related concepts ·
+       OTHER other difficulty · NO EXPLANATION no reasoning given · CORRECT EXPLANATION correct reasoning</p>
+  </details>
+</section>
+<section class="card">
+  <h2>Students</h2>
+  <div class="table-wrap">
+  <table class="list">
+    <thead><tr><th>Code</th><th>Started</th><th>Min</th><th>SQ</th><th>TQ1</th><th>Misconceptions</th>
+      <th>Tutor</th><th>Turns</th><th>Revised TQ1</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    <tr>
+      <td><a href="/educator/s/{{ r.session_id }}">{{ r.participant }}</a></td>
+      <td>{{ r.created_at[:16].replace("T", " ") }}</td>
+      <td class="num">{{ r.minutes if r.minutes is not none else "" }}</td>
+      <td>{{ r.sq_verdict or "" }}</td>
+      <td>{{ (r.tq1_answer ~ " · " ~ r.tq1_verdict) if r.tq1_verdict else "" }}</td>
+      <td>{{ r.ma_labels }}</td>
+      <td>{{ r.fc_category or "" }}{% if r.da_ma_disagreement %} <span class="flag" title="DA and MA disagreed">!</span>{% endif %}</td>
+      <td class="num">{{ r.fc_turns or "" }}</td>
+      <td>{{ (r.tq1_revised_answer ~ " · " ~ r.tq1_revised_verdict ~ (" (changed)" if r.answer_changed else "")) if r.tq1_revised_verdict else "" }}</td>
+      <td>{{ r.outcome or r.step }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="10" class="muted">No students yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}

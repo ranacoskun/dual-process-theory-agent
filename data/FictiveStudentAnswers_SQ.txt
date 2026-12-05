@@ -1,0 +1,28 @@
+
+| ID | Fictive student answer |
+|---|---|
+| S01 | When an electron drops from a higher energy level to a lower one, it emits a photon. The photon energy is equal to the difference between the two energy levels, and this produces a spectral line. |
+| S02 | Spectral lines are created when electrons move down between energy levels and release light of specific energies. |
+| S03 | An electron can jump from one energy level to another. When it goes to a lower level, energy is released as a photon, which gives a line in the spectrum. |
+| S04 | The lines come from electrons changing energy levels. Different transitions have different energy differences, so photons with different energies are emitted. |
+| S05 | Electrons absorb energy, move to higher levels, and when they fall back down they emit photons with certain energies. These photons form the spectral lines. |
+| S06 | Spectral lines appear because electrons move between energy levels and give off energy. |
+| S07 | When electrons fall back to lower energy states, they release light. This light creates the spectral lines. |
+| S08 | The lines are produced because atoms can only have certain energy levels, so electrons emit specific amounts of energy when they change levels. |
+| S09 | Each electron energy level corresponds to one line in the spectrum. If an atom has five energy levels, it will therefore produce five spectral lines. |
+| S10 | A spectral line is produced when an electron jumps from a lower energy level to a higher one and emits a photon. |
+| S11 | The nucleus releases photons when electrons move around it, and these photons form the spectral lines. |
+| S12 | The spectral lines are caused by electrons vibrating at different frequencies inside the atom. |
+| S13 | Different atoms have different colours, and these colours appear as separate lines in the spectrum. |
+| S14 | The lines are formed when electrons collide with each other and release energy as light. |
+| S15 | A spectral line shows the energy level occupied by an electron. Each visible line therefore represents one electron in one particular energy level. |
+| S16 | Electrons move between different energy levels and this creates spectral lines. |
+| S17 | When electrons fall to lower energy levels, they release energy. |
+| S18 | Spectral lines are formed when atoms emit photons. |
+| S19 | Electrons emit light when they change energy levels. |
+| S20 | An electron drops to a lower level and gives off light. |
+| S21 | The lines correspond to different electron transitions in the atom. |
+| S22 | When an electron changes its energy, a photon can be emitted. |
+| S23 | Electrons jump between fixed energy levels, which is why only certain lines appear. |
+| S24 | Spectral lines are caused by specific energy differences in the atom. |
+| S25 | When an excited electron returns to a lower state, light is emitted. |

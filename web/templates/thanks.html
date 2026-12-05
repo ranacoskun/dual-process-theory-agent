@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card center">
+  <h1>Thank you</h1>
+  {% if declined %}<p>You chose not to take part. Nothing has been stored.</p>{% else %}<p>You can close this page now.</p>{% endif %}
+</section>
+{% endblock %}

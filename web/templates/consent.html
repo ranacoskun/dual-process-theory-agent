@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card split">
+  <div class="hero">
+    <img src="/static/logo.svg" alt="" class="hero-logo">
+    <p class="hero-word">THINK<sup>2</sup></p>
+    <p class="hero-tag">Think. Reflect. Refine.</p>
+  </div>
+  <form method="post" action="/consent" class="consent">
+    <h1>Informed consent</h1>
+    <!-- TODO: replace with the approved consent text (see TASKS.md) -->
+    <p>This study investigates how a feedback system can support reasoning in physics. You will answer two physics
+       questions and may work through a short tutoring dialogue. Your answers and your messages are stored under a
+       participant code, not your name, and are used for research only.</p>
+    <p>Participation is voluntary. You can stop at any time without giving a reason.</p>
+    <label class="choice"><input type="radio" name="choice" value="agree" required> I agree</label>
+    <label class="choice"><input type="radio" name="choice" value="decline"> I don't accept</label>
+    <button type="submit" class="btn primary">Continue</button>
+  </form>
+</section>
+{% endblock %}

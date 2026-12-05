@@ -1,0 +1,6 @@
+<div class="tile">
+  <p class="label">{{ heading }}</p>
+  {% if counts %}
+  <table class="counts">{% for k, v in counts.items() %}<tr><td>{{ k }}</td><td class="num">{{ v }}</td></tr>{% endfor %}</table>
+  {% else %}<p class="muted">No data yet</p>{% endif %}
+</div>

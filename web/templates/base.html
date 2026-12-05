@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}THINK²{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/q"><img src="/static/logo.svg" alt=""><span class="word">THINK<sup>2</sup></span>
+      <span class="tag">Think. Reflect. Refine.</span></a>
+    <nav>{% block bar_right %}{% endblock %}</nav>
+  </header>
+  <main class="{% block main_class %}narrow{% endblock %}">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

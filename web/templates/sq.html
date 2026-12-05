@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block bar_right %}<span class="who">{{ state.participant }}</span>{% endblock %}
+{% block content %}
+<section class="card">
+  {% with eyebrow="Question 1 of 2", title="Screening question" %}{% include "_question_head.html" %}{% endwith %}
+  <p class="prompt">Explain how lines in discrete line spectra are formed.</p>
+  {% if not result %}
+  <form method="post" action="/sq">
+    <label for="answer">Explain:</label>
+    <textarea id="answer" name="answer" rows="5" required></textarea>
+    <button type="submit" class="btn primary">Submit</button>
+  </form>
+  {% else %}
+  <p class="label">Your answer</p>
+  <blockquote>{{ result.response }}</blockquote>
+  {% if result.support_text %}
+  <div class="answer-box">
+    <p class="label">Explanation</p>
+    <p>{{ result.support_text }}</p>
+  </div>
+  {% else %}
+  <div class="answer-box ok"><p>Thank you. Your explanation covers the key ideas.</p></div>
+  {% endif %}
+  <a href="/q" class="btn primary">Go to the next question</a>
+  {% endif %}
+</section>
+{% endblock %}

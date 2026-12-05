@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}THINK² educator{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Educator page</h1>
+  {% if disabled %}
+  <p class="error">The educator page is turned off. Set EDUCATOR_PASSWORD in .env and restart the app.</p>
+  {% else %}
+  <form method="post" action="/educator/login" class="row">
+    <label for="pw">Password</label>
+    <input id="pw" name="password" type="password" required autofocus>
+    <button type="submit" class="btn primary">Log in</button>
+  </form>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}THINK² · {{ s.participant }}{% endblock %}
+{% block main_class %}wide{% endblock %}
+{% block bar_right %}<a class="who" href="/educator">Back to overview</a>{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{{ s.participant }}</h1>
+  <p class="muted">Started {{ s.created_at.replace("T", " ") }} · {{ s.outcome or s.step }}</p>
+  <div class="tiles">
+    {% for key, title in [("sq", "Screening question"), ("tq1", "Target question, first answer"), ("tq1_revised", "Target question, revised")] %}
+    {% set a = s[key] %}
+    <div class="tile">
+      <p class="label">{{ title }}</p>
+      {% if a %}
+        {% if a.selected_answer %}<p><strong>Answer:</strong> {{ a.selected_answer }}</p>{% endif %}
+        <blockquote>{{ a.response or "(no explanation)" }}</blockquote>
+        <p><strong>{{ a.verdict }}</strong>{% if a.missing_elements %} · missing {{ a.missing_elements | join(", ") }}{% endif %}</p>
+        <p class="muted">{{ a.justification }}</p>
+        {% if key == "tq1_revised" %}<p class="muted">Answer changed: {{ "yes" if a.answer_changed else "no" }} ·
+          explanation changed: {{ "yes" if a.explanation_changed else "no" }}</p>{% endif %}
+      {% else %}<p class="muted">Not answered</p>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% if s.ma %}
+<section class="card">
+  <h2>Misconceptions{% if s.da_ma_disagreement %} <span class="flag">DA and MA disagreed</span>{% endif %}</h2>
+  <table class="list">
+    <thead><tr><th>Category</th><th>Evidence</th><th>Why</th></tr></thead>
+    <tbody>{% for a in s.ma.assignments %}<tr><td>{{ a.category }}</td><td>“{{ a.evidence }}”</td><td>{{ a.justification }}</td></tr>{% endfor %}</tbody>
+  </table>
+  <p class="muted">Tutor category: {{ s.fc_category }}</p>
+</section>
+{% endif %}
+{% if s.fc %}
+<section class="card">
+  <h2>Tutor dialogue · {{ s.fc.status }}, {{ s.fc.turns }} turns, last task {{ s.fc.task }}</h2>
+  <div class="tiles">
+    <div class="tile"><p class="label">Concepts established</p><ul>{% for c in s.fc.concepts_established %}<li>{{ c }}</li>{% endfor %}</ul></div>
+    <div class="tile"><p class="label">Misconceptions shown</p><ul>{% for c in s.fc.misconceptions_demonstrated %}<li>{{ c }}</li>{% endfor %}</ul></div>
+    <div class="tile"><p class="label">Still open</p><ul>{% for c in s.fc.outstanding_difficulties %}<li>{{ c }}</li>{% endfor %}</ul></div>
+  </div>
+  <div class="transcript">
+    {% for m in s.fc.dialogue %}<div class="msg {{ m.role }}"><span class="role">{{ m.role }}</span>{{ m.text }}</div>{% endfor %}
+  </div>
+</section>
+{% endif %}
+<section class="card">
+  <details><summary>Event log ({{ events | length }} steps)</summary>
+    <table class="list small">
+      <thead><tr><th>Time</th><th>Agent</th><th>Event</th><th>Data</th></tr></thead>
+      <tbody>{% for e in events %}<tr><td>{{ e.ts[11:] }}</td><td>{{ e.agent }}</td><td>{{ e.event }}</td><td><code>{{ e.data_json[:400] }}</code></td></tr>{% endfor %}</tbody>
+    </table>
+  </details>
+</section>
+{% endblock %}
